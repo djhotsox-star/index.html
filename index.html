@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Last Chapter Vault - Secure Estate Planning</title>
+    <meta name="description" content="Last Chapter Vault - Your comprehensive estate planning companion. Securely store documents, track assets, manage beneficiaries, and protect your legacy.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #0F1419;
+            color: #FFFFFF;
+            line-height: 1.6;
+        }
+        a { color: #4A90E2; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(180deg, #0a0f14 0%, #0F1419 100%);
+        }
+        .logo-circle {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #1a3a5c, #2a5a8c);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 36px;
+            font-weight: bold;
+            color: #4A90E2;
+        }
+        .header h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .header .subtitle {
+            font-size: 20px;
+            color: #4A90E2;
+            margin-bottom: 16px;
+        }
+        .header .tagline {
+            font-size: 16px;
+            color: #8B949E;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .badge-row {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            background: #1C2128;
+            border: 1px solid #30363D;
+            border-radius: 12px;
+            padding: 10px 20px;
+            font-size: 14px;
+            color: #8B949E;
+        }
+        .badge strong { color: #FFFFFF; }
+
+        /* Section */
+        .section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+        .section h2 {
+            font-size: 28px;
+            margin-bottom: 24px;
+            color: #FFFFFF;
+        }
+        .section h2 span { color: #4A90E2; }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .feature-card {
+            background: #1C2128;
+            border: 1px solid #30363D;
+            border-radius: 16px;
+            padding: 28px;
+        }
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+        .feature-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        .feature-card p {
+            font-size: 14px;
+            color: #8B949E;
+            line-height: 1.5;
+        }
+
+        /* Security */
+        .security-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+        .security-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #1C2128;
+            border: 1px solid #30363D;
+            border-radius: 12px;
+            padding: 16px 20px;
+        }
+        .security-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .security-item span {
+            font-size: 15px;
+        }
+
+        /* Support */
+        .support-card {
+            background: #1C2128;
+            border: 1px solid #30363D;
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+        }
+        .support-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+        .support-card p {
+            color: #8B949E;
+            margin-bottom: 24px;
+        }
+        .support-email {
+            display: inline-block;
+            background: #4A90E2;
+            color: #FFFFFF;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .support-email:hover {
+            background: #3a7bc8;
+            text-decoration: none;
+        }
+
+        /* Privacy / Terms */
+        .legal-section {
+            background: #1C2128;
+            border-top: 1px solid #30363D;
+            padding: 50px 20px;
+        }
+        .legal-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .legal-content h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        .legal-content h3 {
+            font-size: 18px;
+            margin-top: 24px;
+            margin-bottom: 8px;
+            color: #4A90E2;
+        }
+        .legal-content p, .legal-content ul {
+            color: #8B949E;
+            font-size: 15px;
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+        .legal-content ul {
+            padding-left: 24px;
+        }
+        .legal-content li {
+            margin-bottom: 6px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #8B949E;
+            font-size: 14px;
+            border-top: 1px solid #30363D;
+        }
+        .footer-links {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            .header h1 { font-size: 32px; }
+            .header .subtitle { font-size: 18px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .security-grid { grid-template-columns: 1fr; }
+            .support-card { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="logo-circle">LCV</div>
+        <h1>Last Chapter Vault</h1>
+        <p class="subtitle">Secure Estate Planning</p>
+        <p class="tagline">Your comprehensive digital estate planning companion. Securely store documents, track assets, manage beneficiaries, and protect your legacy for the people who matter most.</p>
+        <div class="badge-row">
+            <div class="badge"><strong>AES-256</strong> Encryption</div>
+            <div class="badge"><strong>2FA</strong> Authentication</div>
+            <div class="badge"><strong>Face ID</strong> / Touch ID</div>
+        </div>
+    </div>
+
+    <!-- Features -->
+    <div class="section">
+        <h2>Everything You Need to <span>Protect Your Legacy</span></h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon" style="background: rgba(74,144,226,0.15);">📄</div>
+                <h3>Document Vault</h3>
+                <p>Store wills, trusts, insurance policies, property deeds, and legal documents. Scan directly with your camera or upload files.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background: rgba(76,175,80,0.15);">💰</div>
+                <h3>Asset Tracking</h3>
+                <p>Complete inventory of your estate — bank accounts, investments, real estate, vehicles, and personal property.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background: rgba(156,39,176,0.15);">👥</div>
+                <h3>Beneficiary Management</h3>
+                <p>Map your assets to loved ones with contact details, relationships, and allocation notes.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background: rgba(255,152,0,0.15);">📸</div>
+                <h3>Photo & Video Vault</h3>
+                <p>Preserve precious memories in a private vault. Record a personal farewell video message for your family.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background: rgba(244,67,54,0.15);">✅</div>
+                <h3>Executor Tools</h3>
+                <p>18 pre-built estate tasks with deadline tracking, fiduciary accounting, and a professional directory for attorneys and advisors.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background: rgba(0,188,212,0.15);">⏱</div>
+                <h3>Dead Man's Switch</h3>
+                <p>Automatically notify your designated contact if you don't access your vault for a configurable period (7 days to 1 year).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Security -->
+    <div class="section">
+        <h2>Security <span>You Can Trust</span></h2>
+        <div class="security-grid">
+            <div class="security-item">
+                <div class="security-dot" style="background: #4CAF50;"></div>
+                <span>AES-256 Document Encryption</span>
+            </div>
+            <div class="security-item">
+                <div class="security-dot" style="background: #4A90E2;"></div>
+                <span>Two-Factor Authentication (Email OTP)</span>
+            </div>
+            <div class="security-item">
+                <div class="security-dot" style="background: #9C27B0;"></div>
+                <span>Biometric Lock (Face ID / Touch ID)</span>
+            </div>
+            <div class="security-item">
+                <div class="security-dot" style="background: #FF9800;"></div>
+                <span>Automatic Session Timeout</span>
+            </div>
+            <div class="security-item">
+                <div class="security-dot" style="background: #F44336;"></div>
+                <span>Account Lockout Protection</span>
+            </div>
+            <div class="security-item">
+                <div class="security-dot" style="background: #00BCD4;"></div>
+                <span>Complete Access Log Audit Trail</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Support -->
+    <div class="section" id="support">
+        <div class="support-card">
+            <h3>Need Help?</h3>
+            <p>Our support team is here to help you with any questions about Last Chapter Vault.</p>
+            <a href="/cdn-cgi/l/email-protection#d6a5a3a6a6b9a4a296bab7a5a2a1bfbabaf8b4bfac" class="support-email">Contact Support</a>
+            <p style="margin-top: 16px; font-size: 14px;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="aedddbdedec1dcdaeec2cfdddad9c7c2c280ccc7d4">[email&#160;protected]</a></p>
+        </div>
+    </div>
+
+    <!-- Privacy Policy -->
+    <div class="legal-section" id="privacy">
+        <div class="legal-content">
+            <h2>Privacy Policy</h2>
+            <p><strong>Last Updated: April 2025</strong></p>
+
+            <h3>Information We Collect</h3>
+            <p>Last Chapter Vault collects only the information you provide directly:</p>
+            <ul>
+                <li><strong>Account Information:</strong> Name, email address, and optional phone number for account creation and authentication.</li>
+                <li><strong>Vault Content:</strong> Documents, photos, videos, asset details, and beneficiary information that you choose to store.</li>
+                <li><strong>Usage Data:</strong> Access logs and activity timestamps for security auditing purposes.</li>
+            </ul>
+
+            <h3>How We Use Your Information</h3>
+            <ul>
+                <li>To provide and maintain the Last Chapter Vault service</li>
+                <li>To authenticate your identity and protect your account</li>
+                <li>To send verification codes (OTP) for two-factor authentication</li>
+                <li>To notify your designated contacts via the Dead Man's Switch feature (only when triggered)</li>
+            </ul>
+
+            <h3>Data Security</h3>
+            <p>We take the security of your data seriously. All sensitive documents can be encrypted using AES-256 encryption at rest. Authentication is protected by JWT tokens with two-factor verification. Biometric authentication (Face ID / Touch ID) provides an additional layer of protection.</p>
+
+            <h3>Data Sharing</h3>
+            <p>We do <strong>not</strong> sell, trade, or share your personal data with third parties. Your vault contents are private and accessible only to you (and designated executors when applicable).</p>
+
+            <h3>Data Retention & Deletion</h3>
+            <p>Your data is stored for as long as your account is active. You can delete your entire account and all associated data at any time from the Settings screen within the app. Account deletion is permanent and cannot be undone.</p>
+
+            <h3>Your Rights</h3>
+            <ul>
+                <li><strong>Access:</strong> View all your stored data within the app</li>
+                <li><strong>Export:</strong> Download a complete summary of your vault data</li>
+                <li><strong>Delete:</strong> Permanently delete your account and all data</li>
+                <li><strong>Correct:</strong> Update your profile information at any time</li>
+            </ul>
+
+            <h3>Third-Party Services</h3>
+            <ul>
+                <li><strong>Email OTP:</strong> Verification codes are sent via SMTP (Gmail) for authentication purposes only.</li>
+                <li><strong>SMS OTP (optional):</strong> If configured, verification codes may be sent via Twilio SMS.</li>
+            </ul>
+
+            <h3>Children's Privacy</h3>
+            <p>Last Chapter Vault is not intended for use by children under the age of 18. We do not knowingly collect personal information from children.</p>
+
+            <h3>Changes to This Policy</h3>
+            <p>We may update this Privacy Policy from time to time. We will notify users of any material changes through the app or via email.</p>
+
+            <h3>Contact Us</h3>
+            <p>If you have questions about this Privacy Policy or your data, contact us at <a href="/cdn-cgi/l/email-protection#8af9fffafae5f8fecae6ebf9fefde3e6e6a4e8e3f0"><span class="__cf_email__" data-cfemail="6c1f191c1c031e182c000d1f181b050000420e0516">[email&#160;protected]</span></a>.</p>
+        </div>
+    </div>
+
+    <!-- Terms of Service -->
+    <div class="legal-section" id="terms" style="background: #0F1419;">
+        <div class="legal-content">
+            <h2>Terms of Service</h2>
+            <p><strong>Last Updated: April 2025</strong></p>
+
+            <h3>Acceptance of Terms</h3>
+            <p>By downloading, installing, or using Last Chapter Vault, you agree to these Terms of Service. If you do not agree, please do not use the app.</p>
+
+            <h3>Description of Service</h3>
+            <p>Last Chapter Vault is a digital estate planning application that allows users to securely store documents, track assets, manage beneficiaries, and organize end-of-life planning materials.</p>
+
+            <h3>Account Responsibilities</h3>
+            <ul>
+                <li>You are responsible for maintaining the confidentiality of your account credentials.</li>
+                <li>You must provide accurate information when creating your account.</li>
+                <li>You are responsible for all activity that occurs under your account.</li>
+                <li>You must be at least 18 years old to use this service.</li>
+            </ul>
+
+            <h3>Acceptable Use</h3>
+            <p>You agree to use Last Chapter Vault only for lawful estate planning purposes. You may not use the service to store illegal content or for any fraudulent purpose.</p>
+
+            <h3>Data & Content</h3>
+            <p>You retain all ownership rights to the content you store in Last Chapter Vault. We do not claim ownership of your documents, photos, or other vault contents.</p>
+
+            <h3>Service Availability</h3>
+            <p>We strive to maintain continuous service availability but do not guarantee uninterrupted access. We may perform maintenance or updates that temporarily affect availability.</p>
+
+            <h3>Limitation of Liability</h3>
+            <p>Last Chapter Vault is provided "as is" without warranties of any kind. We are not liable for any damages arising from the use or inability to use the service. Last Chapter Vault is not a substitute for professional legal, financial, or tax advice.</p>
+
+            <h3>Account Termination</h3>
+            <p>You may delete your account at any time from the Settings screen. We reserve the right to suspend or terminate accounts that violate these terms.</p>
+
+            <h3>Changes to Terms</h3>
+            <p>We may update these Terms of Service from time to time. Continued use of the app after changes constitutes acceptance of the updated terms.</p>
+
+            <h3>Contact</h3>
+            <p>For questions about these Terms, contact us at <a href="/cdn-cgi/l/email-protection#41323431312e3335012d20323536282d2d6f23283b"><span class="__cf_email__" data-cfemail="5c2f292c2c332e281c303d2f282b353030723e3526">[email&#160;protected]</span></a>.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-links">
+            <a href="#support">Support</a>
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#terms">Terms of Service</a>
+        </div>
+        <p>&copy; 2025 Last Chapter Vault. All rights reserved.</p>
+        <p style="margin-top: 8px;">Developed by Lambie Ventures</p>
+    </div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9efd7440d861d331',t:'MTc3Njc4NTY3OQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
